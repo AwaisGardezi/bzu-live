@@ -1,0 +1,30 @@
+{
+  "siteName": "BZU Live",
+  "siteNameUr": "بی زیڈ یو لائیو",
+  "tagline": "Bahauddin Zakariya University, Multan — Official Newsroom",
+  "taglineUr": "بہاؤالدین زکریا یونیورسٹی ملتان — سرکاری نیوز روم",
+  "university": "Bahauddin Zakariya University, Multan",
+  "tickerLabel": "عاجل",
+  "tickerLabelEn": "Breaking",
+  "contactEmail": "",
+  "admin": {},
+  "autoFetch": {
+    "enabled": false,
+    "intervalHours": 2,
+    "intervalMinutes": 15,
+    "windowDays": 14,
+    "official": true,
+    "googleNews": true,
+    "autoPoster": true,
+    "posterTemplate": "masbat",
+    "posterLanguage": "ur",
+    "autoPublish": true,
+    "importUrdu": true,
+    "weeklyEnabled": true,
+    "weeklyTemplate": "column",
+    "weeklyLanguage": "ur",
+    "weeklyWindowDays": 7,
+    "weeklyLimit": 18,
+    "autoConfigured": true
+  }
+}

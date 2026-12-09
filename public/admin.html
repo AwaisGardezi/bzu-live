@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BZU Live — Poster Studio</title>
+<meta name="theme-color" content="#0b1440" />
+<link rel="icon" href="/assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css?v=20261209g" />
+</head>
+<body class="admin-body">
+
+<!-- ============================ Login ============================ -->
+<div class="login-wrap" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <img class="login-logo" src="/assets/logo.png" alt="BZU crest" />
+    <h1>BZU Live Poster Studio</h1>
+    <p class="sub">Bahauddin Zakariya University, Multan</p>
+    <div class="alert bad" id="loginError"></div>
+    <div class="field">
+      <label for="loginPassword">Admin password</label>
+      <input class="input" type="password" id="loginPassword" placeholder="Enter poster studio password" autocomplete="current-password" required />
+      <span class="hint">Default: bzulive2026 — change it in Settings after signing in.</span>
+    </div>
+    <button class="btn btn-primary" style="width:100%" type="submit">Sign in</button>
+  </form>
+</div>
+
+<!-- ============================ App ============================ -->
+<div class="admin-shell hidden" id="adminApp">
+  <aside class="admin-side">
+    <div class="admin-brand">
+      <img src="/assets/logo.png" alt="BZU" />
+      <div><strong>BZU Live</strong><small>Poster Studio</small></div>
+    </div>
+
+    <button class="admin-nav active" data-view="quick">Quick Poster ★</button>
+    <button class="admin-nav" data-view="fetch">Auto Fetch</button>
+    <button class="admin-nav" data-view="studio">Poster Studio</button>
+    <button class="admin-nav" data-view="settings">Settings</button>
+
+    <div class="admin-side-foot">
+      <button class="admin-nav" id="logoutBtn">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <!-- Quick Poster / full editor -->
+    <section class="view hidden" id="view-quick">
+      <div class="admin-head">
+        <div>
+          <h1>Poster Editor</h1>
+          <p>Add news, edit the words, crop the pictures, remove stories, then create the picture.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" id="qFillFetched">Fill from latest BZU news</button>
+          <button class="btn btn-outline" id="qExample">Load example</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">1 · Choose a design</h3>
+        <p class="panel-desc">Pick any layout. The news and pictures you add below are used in every design. Daily News Sheet shows the main story plus the next 5 with the largest pictures; the other designs fit more stories.</p>
+        <div class="template-grid" id="qTemplateGrid">
+          <button type="button" class="template-card active" data-qtemplate="masbat">
+            <span class="template-thumb thumb-masbat"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <strong>Daily News Sheet</strong><small>Main story + 5 rows · largest pictures</small>
+          </button>
+          <button type="button" class="template-card" data-qtemplate="column">
+            <span class="template-thumb thumb-column"><i></i><i></i><i></i><i></i></span>
+            <strong>Column News Sheet</strong><small>Three-column weekly · up to 18 stories</small>
+          </button>
+          <button type="button" class="template-card" data-qtemplate="weekly">
+            <span class="template-thumb thumb-weekly"><i></i><i></i><i></i></span>
+            <strong>Weekly Roundup</strong><small>All news on one sheet</small>
+          </button>
+          <button type="button" class="template-card" data-qtemplate="spotlight">
+            <span class="template-thumb thumb-spotlight"><i></i><i></i></span>
+            <strong>VC Spotlight</strong><small>One big story</small>
+          </button>
+          <button type="button" class="template-card" data-qtemplate="single">
+            <span class="template-thumb thumb-single"><i></i><i></i></span>
+            <strong>Single Story</strong><small>Photo + headline</small>
+          </button>
+          <button type="button" class="template-card" data-qtemplate="grid">
+            <span class="template-thumb thumb-grid"><i></i><i></i><i></i><i></i></span>
+            <strong>Headlines Grid</strong><small>2-column wall</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="panel">
+          <h3 class="panel-title">2 · Language &amp; headline</h3>
+          <div class="row">
+            <div class="field">
+              <label for="qLanguage">News language on the poster</label>
+              <select class="select" id="qLanguage">
+                <option value="ur">Urdu — translate English news</option>
+                <option value="en">English — keep news in English</option>
+                <option value="auto">As written — mixed Urdu / English</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qLeadTitle">Main headline <span class="muted">(optional override)</span></label>
+              <input class="input" id="qLeadTitle" placeholder="Leave blank to use story #1" />
+            </div>
+          </div>
+
+          <h3 class="panel-title" style="margin-top:20px">3 · Edit the news</h3>
+          <p class="panel-desc">
+            Change any headline or text, move stories up or down, zoom and crop a picture, or delete a story.
+            Story #1 is the main poster picture and the big lead. Stories without a picture use the BZU logo.
+          </p>
+          <div id="qStories" class="editor-stories"></div>
+          <div class="actions" style="margin-top:12px">
+            <button class="btn btn-outline btn-sm" id="qAddStory">+ Add news</button>
+            <button class="btn btn-outline btn-sm" id="qPasteToggle">Paste many at once</button>
+          </div>
+          <div id="qPasteBox" class="hidden" style="margin-top:12px">
+            <textarea class="textarea" id="qText" rows="6" placeholder="Paste one story or many. Separate with a blank line, --- or numbers (1. 2. 3.)."></textarea>
+            <button class="btn btn-primary btn-sm" id="qSplitPaste" style="margin-top:8px">Separate into stories</button>
+          </div>
+
+          <h3 class="panel-title" style="margin-top:20px">4 · Create</h3>
+          <div class="alert bad" id="qError"></div>
+          <button class="btn btn-gold" id="qGenerate" style="width:100%;margin-top:14px">Create my poster</button>
+        </div>
+
+        <div class="panel quick-result">
+          <h3 class="panel-title">Live preview &amp; download</h3>
+          <div class="preview-frame editor-preview">
+            <iframe id="qPreview" title="Poster preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          </div>
+          <div id="qResultEmpty" class="empty" style="margin-top:8px">
+            <h3>No picture yet</h3>
+            <p>Edit the news on the left and press “Create my poster”.</p>
+          </div>
+          <div id="qResult" class="hidden">
+            <img id="qResultImg" src="" alt="Generated BZU news poster" />
+            <div class="actions" style="margin-top:14px;justify-content:center">
+              <a class="btn btn-primary" id="qDownload" href="#" download>↓ Download picture</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Auto Fetch -->
+    <section class="view hidden" id="view-fetch">
+      <div class="admin-head">
+        <div>
+          <h1>Auto Fetch BZU News</h1>
+          <p>Pull the latest university news from bzu.edu.pk and Google News, then turn it into a ready-to-post picture.</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-outline" id="fetchConfigBtn">Configure</button>
+          <button class="btn btn-outline" id="weeklyNowBtn">Build weekly sheet</button>
+          <button class="btn btn-primary" id="fetchNowBtn">Fetch now</button>
+        </div>
+      </div>
+
+      <div class="alert ok" id="fetchResult" style="display:none"></div>
+
+      <div class="fetch-status" id="fetchStatus">
+        <div class="fs-item"><span>Automatic fetching</span><strong id="fsEnabled">—</strong></div>
+        <div class="fs-item"><span>Last checked</span><strong id="fsLast">—</strong></div>
+        <div class="fs-item"><span>Next check</span><strong id="fsNext">—</strong></div>
+        <div class="fs-item"><span>Last result</span><strong id="fsResult">—</strong></div>
+        <div class="fs-item"><span>Weekly sheet</span><strong id="fsWeekly">—</strong></div>
+      </div>
+
+      <div class="panel hidden" id="fetchConfigPanel">
+        <h3 class="panel-title">Automation settings</h3>
+        <div class="row">
+          <div class="field">
+            <label for="afInterval">Check every (minutes)</label>
+            <input class="input" id="afInterval" type="number" min="1" max="10080" value="15" />
+          </div>
+          <div class="field">
+            <label for="afWindow">Look back (days)</label>
+            <input class="input" id="afWindow" type="number" min="1" max="90" value="14" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="afTemplate">Poster template</label>
+            <select class="select" id="afTemplate">
+              <option value="masbat">Daily News Sheet (Masbat style)</option>
+              <option value="column">Column News Sheet</option>
+              <option value="weekly">Weekly Roundup</option>
+              <option value="spotlight">VC Spotlight</option>
+              <option value="single">Single Story</option>
+              <option value="grid">Headlines Grid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="afLanguage">Auto poster language</label>
+            <select class="select" id="afLanguage">
+              <option value="ur">Urdu — translate English news</option>
+              <option value="en">English — keep news in English</option>
+              <option value="auto">As written — mixed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Source options</label>
+            <label class="switch-row" style="border:0;padding:4px 0">
+              <span class="txt"><strong style="font-size:12.5px">BZU official website</strong></span>
+              <span class="switch"><input type="checkbox" id="afOfficial" checked /><span class="slider"></span></span>
+            </label>
+            <label class="switch-row" style="border:0;padding:4px 0">
+              <span class="txt"><strong style="font-size:12.5px">Google News (BZU only)</strong></span>
+              <span class="switch"><input type="checkbox" id="afGoogle" checked /><span class="slider"></span></span>
+            </label>
+          </div>
+        </div>
+        <h4 class="sub-head">Weekly news sheet <span class="muted">— collects every story you publish during the week</span></h4>
+        <div class="row">
+          <div class="field">
+            <label for="afWeeklyTemplate">Weekly template</label>
+            <select class="select" id="afWeeklyTemplate">
+              <option value="column">Column News Sheet</option>
+              <option value="weekly">Weekly Roundup</option>
+              <option value="masbat">Daily News Sheet</option>
+              <option value="grid">Headlines Grid</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="afWeeklyLanguage">Weekly language</label>
+            <select class="select" id="afWeeklyLanguage">
+              <option value="ur">Urdu — translate English news</option>
+              <option value="en">English — keep news in English</option>
+              <option value="auto">As written — mixed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="afWeeklyDays">Look back (days)</label>
+            <input class="input" id="afWeeklyDays" type="number" min="1" max="30" value="7" />
+          </div>
+          <div class="field">
+            <label for="afWeeklyLimit">Stories on sheet</label>
+            <input class="input" id="afWeeklyLimit" type="number" min="1" max="18" value="18" />
+          </div>
+        </div>
+        <label class="switch-row">
+          <span class="txt"><strong>Build the weekly sheet automatically</strong><span>Refreshes whenever you add, edit or remove a published story.</span></span>
+          <span class="switch"><input type="checkbox" id="afWeeklyEnabled" checked /><span class="slider"></span></span>
+        </label>
+        <label class="switch-row">
+          <span class="txt"><strong>Enable automatic fetching</strong><span>Checks for new BZU news on the interval above.</span></span>
+          <span class="switch"><input type="checkbox" id="afEnabled" /><span class="slider"></span></span>
+        </label>
+        <label class="switch-row">
+          <span class="txt"><strong>Make a poster automatically</strong><span>Builds a ready-to-post picture whenever new stories arrive.</span></span>
+          <span class="switch"><input type="checkbox" id="afPoster" /><span class="slider"></span></span>
+        </label>
+        <label class="switch-row">
+          <span class="txt"><strong>Add fetched stories automatically</strong><span>Off = stories wait here for your review. On = they go straight into the poster news list.</span></span>
+          <span class="switch"><input type="checkbox" id="afPublish" /><span class="slider"></span></span>
+        </label>
+        <label class="switch-row">
+          <span class="txt"><strong>Also import the Urdu version</strong><span>Official BZU stories are available in English and Urdu. Both are published.</span></span>
+          <span class="switch"><input type="checkbox" id="afUrdu" /><span class="slider"></span></span>
+        </label>
+        <div class="actions" style="margin-top:16px">
+          <button class="btn btn-primary" id="afSave">Save automation</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3 class="panel-title">Fetched stories</h3>
+            <p class="panel-desc mb-0">Review, add a story to the poster news list, or dismiss it.</p>
+          </div>
+          <button class="btn btn-gold btn-sm" id="importAllBtn">Import all new</button>
+        </div>
+        <div class="table-wrap" style="margin-top:14px">
+          <table class="data">
+            <thead><tr><th style="width:64px">Pic</th><th>Headline</th><th>Source</th><th>Category</th><th>Date</th><th>Status</th><th style="width:130px">Actions</th></tr></thead>
+            <tbody id="fetchedBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Generated posters</h3>
+        <p class="panel-desc">Download any poster and post the picture directly.</p>
+        <div class="poster-gallery" id="posterGalleryFetch"></div>
+      </div>
+    </section>
+
+    <!-- Poster Studio -->
+    <section class="view hidden" id="view-studio">
+      <div class="admin-head">
+        <div>
+          <h1>Poster Studio</h1>
+          <p>Put your news on a ready-to-post picture. Download the PNG and share it anywhere.</p>
+        </div>
+        <a class="btn btn-outline" href="/admin" data-go="fetch">Go to Auto Fetch ↗</a>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">1 · Choose a design</h3>
+        <div class="template-grid" id="templateGrid">
+          <button class="template-card active" data-template="masbat">
+            <span class="template-thumb thumb-masbat"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <strong>Daily News Sheet</strong><small>Masbat-style front page</small>
+          </button>
+          <button class="template-card" data-template="column">
+            <span class="template-thumb thumb-column"><i></i><i></i><i></i><i></i></span>
+            <strong>Column News Sheet</strong><small>Three-column weekly newspaper</small>
+          </button>
+          <button class="template-card" data-template="weekly">
+            <span class="template-thumb thumb-weekly"><i></i><i></i><i></i></span>
+            <strong>Weekly Roundup</strong><small>All news on one sheet</small>
+          </button>
+          <button class="template-card" data-template="spotlight">
+            <span class="template-thumb thumb-spotlight"><i></i><i></i></span>
+            <strong>VC Spotlight</strong><small>One big story</small>
+          </button>
+          <button class="template-card" data-template="single">
+            <span class="template-thumb thumb-single"><i></i><i></i></span>
+            <strong>Single Story</strong><small>Photo + headline</small>
+          </button>
+          <button class="template-card" data-template="grid">
+            <span class="template-thumb thumb-grid"><i></i><i></i><i></i><i></i></span>
+            <strong>Headlines Grid</strong><small>2-column wall</small>
+          </button>
+        </div>
+
+        <h4 class="sub-head">Colour style <span class="muted">— the same layout in a different skin</span></h4>
+        <div class="style-grid" id="styleGrid"></div>
+
+        <h4 class="sub-head">Starter templates <span class="muted">— one click fills in the form</span></h4>
+        <div class="preset-grid" id="presetGrid"></div>
+
+        <div class="actions" style="margin-top:14px">
+          <button class="btn btn-outline btn-sm" id="pSaveStyle">Save as default design</button>
+          <span class="muted" style="font-size:12px">Used by Auto Fetch for every new poster.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">2 · Add the news</h3>
+        <div class="row">
+          <div class="field">
+            <label for="pLeadTitle">Lead headline <span class="muted">(leave blank to use selected story)</span></label>
+            <input class="input" id="pLeadTitle" placeholder="Main headline of the poster" />
+          </div>
+          <div class="field">
+            <label for="pLeadSubtitle">Sub-headline</label>
+            <input class="input" id="pLeadSubtitle" placeholder="Second line under the headline" />
+          </div>
+        </div>
+        <div class="field"><label for="pDescription">Small description <span class="muted">(optional)</span></label><textarea class="textarea" id="pDescription" rows="2" style="min-height:70px"></textarea></div>
+
+        <div class="field">
+          <label for="pLanguage">News language on the poster</label>
+          <select class="select" id="pLanguage">
+            <option value="ur">Urdu — translate English news</option>
+            <option value="en">English — keep news in English</option>
+            <option value="auto">As written — mixed Urdu / English</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Source of stories</label>
+          <select class="select" id="pSource">
+            <option value="published">Published news on BZU Live</option>
+            <option value="fetched">Auto-fetched BZU news</option>
+            <option value="mixed">Both published + fetched</option>
+            <option value="custom">News I type below</option>
+          </select>
+        </div>
+
+        <div id="storyPicker" class="story-picker"></div>
+
+        <div class="selected-wrap">
+          <div class="selected-head">
+            <strong>Selected for this poster</strong>
+            <span class="muted" id="selectedCount">0 stories</span>
+          </div>
+          <div id="selectedStories" class="selected-stories"></div>
+        </div>
+
+        <div class="field" id="customNewsField" style="display:none">
+          <label>Type news for this poster</label>
+          <textarea class="textarea" id="pCustomNews" rows="7" placeholder="Paste one or many news items. Number them or separate with ---"></textarea>
+          <div class="actions" style="margin-top:10px">
+            <button class="btn btn-outline btn-sm" id="pParseCustom">Separate into stories</button>
+            <span class="muted" id="pCustomCount" style="font-size:12px"></span>
+          </div>
+          <div id="customStoryList" class="story-picker"></div>
+        </div>
+
+        <div class="row">
+          <div class="field"><label for="pTitle">Poster title <span class="muted">(weekly / grid templates)</span></label><input class="input" id="pTitle" value="BZU This Week" /></div>
+          <div class="field"><label for="pSubtitle">Poster subtitle</label><input class="input" id="pSubtitle" placeholder="e.g. Vice Chancellor, faculty and campus updates" /></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">3 · Preview &amp; publish</h3>
+        <div class="studio-layout">
+          <div class="preview-frame">
+            <iframe id="posterPreview" title="Poster preview" sandbox="allow-same-origin allow-scripts"></iframe>
+          </div>
+          <div class="studio-actions">
+            <button class="btn btn-primary" id="pPreview">Update preview</button>
+            <button class="btn btn-gold" id="pGenerate">Generate picture</button>
+            <a class="btn btn-outline hidden" id="pDownload" href="#" download>Download PNG</a>
+            <p class="muted" style="font-size:12px;line-height:1.7;margin-top:6px">
+              The generated picture is saved in your poster gallery. Click Download to save it to your computer, then download it and share it anywhere.
+            </p>
+            <div class="alert bad" id="posterError"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Poster gallery</h3>
+        <div class="poster-gallery" id="posterGalleryStudio"></div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section class="view hidden" id="view-settings">
+      <div class="admin-head">
+        <div><h1>Settings</h1><p>Platform identity, channel link and admin password.</p></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Platform identity</h3>
+        <div class="row">
+          <div class="field"><label for="sSiteName">Platform name</label><input class="input" id="sSiteName" /></div>
+          <div class="field"><label for="sSiteNameUr">Platform name (Urdu)</label><input class="input ur" id="sSiteNameUr" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="sTagline">Tagline (English)</label><input class="input" id="sTagline" /></div>
+          <div class="field"><label for="sTaglineUr">Tagline (Urdu)</label><input class="input ur" id="sTaglineUr" /></div>
+        </div>
+        <div class="field"><label for="sUniversity">University name</label><input class="input" id="sUniversity" /></div>
+        <div class="row">
+          <div class="field"><label for="sTickerEn">Breaking label</label><input class="input" id="sTickerEn" /></div>
+        </div>
+        <div class="field"><label for="sEmail">Contact email</label><input class="input" id="sEmail" /></div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Change admin password</h3>
+        <div class="field"><label for="sPassword">New password <span class="muted">(leave blank to keep current)</span></label><input class="input" type="password" id="sPassword" /></div>
+        <div class="alert bad" id="settingsError"></div>
+        <button class="btn btn-primary" id="settingsSave">Save settings</button>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">Version</h3>
+        <div class="version-line"><span class="muted">This copy</span><b id="vCommit">—</b><span class="muted" id="vVersion"></span></div>
+        <div class="version-line"><span class="muted">Latest on GitHub</span><b id="vRemote">—</b></div>
+        <div class="version-actions">
+          <button class="btn btn-outline btn-sm" id="vCheck" type="button">Check for updates</button>
+        </div>
+        <p class="version-text" id="vText"></p>
+        <div class="version-steps hidden" id="vSteps">
+          <p>Update this copy, then restart the platform:</p>
+          <div class="version-cmd"><code id="vCmd">git pull</code><button type="button" class="btn btn-outline btn-sm" id="vCopy">Copy</button></div>
+          <p class="muted">Close the server window and run <b>START.bat</b> (or <code>node server.js</code>) again.</p>
+          <a href="https://github.com/AwaisGardezi/bzu-live" target="_blank" rel="noopener">Open the GitHub repository ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- Picture zoom / crop editor -->
+<div class="modal hidden" id="cropModal">
+  <div class="modal-card crop-card">
+    <div class="modal-head">
+      <h3>Zoom &amp; crop picture</h3>
+      <button class="icon-btn" id="cropClose" title="Close">✕</button>
+    </div>
+    <p class="muted" style="font-size:12.5px;margin:0 0 12px">Drag the picture to move it, zoom in or out, then press <b>Apply framing</b>. The poster uses exactly this framing — the original file is never changed, so you can re-crop at any time.</p>
+    <div class="crop-stage" id="cropStage" tabindex="0"><canvas id="cropCanvas"></canvas></div>
+    <div class="crop-hint">The shape is matched to the poster design you picked. Zoom starts slightly in so the picture can be moved; drag with the mouse or use the arrow keys. Press <b>Apply framing</b> to save it to this story.</div>
+    <div class="crop-controls">
+      <label for="cropZoom">Zoom <b id="cropZoomValue">1.20×</b></label>
+      <div class="crop-zoom">
+        <button type="button" class="btn btn-outline btn-sm" id="cropZoomOut" title="Zoom out">−</button>
+        <input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1.2" />
+        <button type="button" class="btn btn-outline btn-sm" id="cropZoomIn" title="Zoom in">+</button>
+      </div>
+      <label for="cropAspect">Shape</label>
+      <select class="select" id="cropAspect">
+        <option value="1.7778">Wide 16:9 · news picture</option>
+        <option value="1.5">Landscape 3:2</option>
+        <option value="1.3333">Landscape 4:3</option>
+        <option value="1">Square</option>
+        <option value="0.75">Portrait 3:4</option>
+        <option value="free">Original</option>
+      </select>
+    </div>
+    <div class="crop-actions">
+      <button class="btn btn-outline btn-sm hidden" id="cropClear">No framing</button>
+      <button class="btn btn-outline btn-sm" id="cropReset">Reset</button>
+      <button class="btn btn-primary btn-sm" id="cropCancel">Cancel</button>
+      <button class="btn btn-gold btn-sm" id="cropApply">Apply framing</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/admin.js?v=20261210b"></script>
+</body>
+</html>

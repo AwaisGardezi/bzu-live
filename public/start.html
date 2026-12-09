@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BZU Live — Start here</title>
+<meta name="theme-color" content="#0b1440" />
+<link rel="icon" href="assets/logo.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<link rel="apple-touch-startup-image" href="assets/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+<link rel="apple-touch-startup-image" href="assets/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" />
+<link rel="apple-touch-startup-image" href="assets/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="assets/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="assets/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="assets/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)" />
+<link rel="apple-touch-startup-image" href="assets/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BZU Live" />
+<style>
+  :root {
+    --navy-950: #070d2e;
+    --navy-900: #0b1440;
+    --navy-800: #101a4f;
+    --navy-700: #17236b;
+    --gold: #c9a349;
+    --gold-soft: #e3c67f;
+    --paper: #f5f6fa;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --ink-2: #33415c;
+    --muted: #6b7891;
+    --line: #e5e8f1;
+    --ok: #15803d;
+    --warn: #b45309;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: #fff;
+    background:
+      radial-gradient(70% 50% at 100% 0%, rgba(46, 96, 214, .45), transparent 62%),
+      radial-gradient(60% 45% at 0% 100%, rgba(201, 163, 73, .18), transparent 65%),
+      linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-800) 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 56px; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 64px; height: 64px; object-fit: contain; background: #fff; border-radius: 50%; padding: 6px; }
+  .brand strong { display: block; font-size: 26px; letter-spacing: -.6px; line-height: 1.1; }
+  .brand strong span { color: var(--gold-soft); }
+  .brand small { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 2.2px; text-transform: uppercase; color: rgba(255,255,255,.6); }
+
+  .card {
+    margin-top: 28px;
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 24px 60px rgba(3, 8, 30, .45);
+  }
+  h1 { margin: 0; font-size: 24px; letter-spacing: -.5px; }
+  .lede { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 9px;
+    margin-top: 18px; padding: 7px 13px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .2px;
+    background: #f1f4fa; color: var(--ink-2); border: 1px solid var(--line);
+  }
+  .status i { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; display: block; }
+  .status.on { background: #eaf7ee; color: var(--ok); border-color: #c9e9d3; }
+  .status.on i { background: var(--ok); }
+  .status.off { background: #fdf3e7; color: var(--warn); border-color: #f3ddbf; }
+  .status.off i { background: var(--warn); }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 46px; padding: 0 20px; border-radius: 10px; border: 1px solid transparent;
+    font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--navy-700); color: #fff; box-shadow: 0 10px 24px rgba(23, 35, 107, .28); }
+  .btn-primary:hover { background: var(--navy-600, #22318a); }
+  .btn-gold { background: var(--gold); color: #241a00; }
+  .btn-gold:hover { background: var(--gold-soft); }
+  .btn-outline { background: #fff; color: var(--ink-2); border-color: var(--line); }
+  .btn-outline:hover { border-color: #c9d2e6; }
+
+  .steps { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step; position: relative;
+    padding: 0 0 18px 46px; color: var(--ink-2); font-size: 14px; line-height: 1.6;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -1px;
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #eef2fb; color: var(--navy-700);
+    font-size: 13px; font-weight: 800;
+  }
+  .steps b { color: var(--ink); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; background: #f1f4fa; border: 1px solid var(--line);
+    border-radius: 6px; padding: 2px 6px; color: #0f172a;
+  }
+  .cmd {
+    display: flex; align-items: center; gap: 10px; margin-top: 10px;
+    background: #0d1740; border-radius: 10px; padding: 10px 12px;
+  }
+  .cmd code { background: transparent; border: 0; color: #e7ecff; padding: 0; flex: 1; }
+  .cmd button {
+    flex: 0 0 auto; height: 30px; padding: 0 12px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08);
+    color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .cmd button:hover { background: rgba(255,255,255,.16); }
+
+  .hidden { display: none !important; }
+  .btn-sm { height: 34px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+  .muted { color: var(--muted); }
+  .update { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .update-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .update-head span { font-size: 12.5px; color: var(--ink-2); }
+  .update-head .btn { margin-left: auto; }
+  .update-steps { margin-top: 12px; background: #f7f9fd; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .update-steps p { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .update-steps p:last-child { margin-bottom: 0; }
+  .update-steps a { color: var(--navy-700); font-weight: 700; }
+
+  .tabs { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .tabs h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .tabs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .tabs li { font-size: 13.5px; color: var(--ink-2); }
+  .tabs li b { color: var(--ink); }
+
+  .foot { margin-top: 22px; font-size: 12px; color: rgba(255,255,255,.55); text-align: center; line-height: 1.7; }
+  .foot a { color: var(--gold-soft); }
+  @media (max-width: 560px) {
+    .wrap { padding: 26px 14px 40px; }
+    .card { padding: 20px; border-radius: 16px; }
+    .brand strong { font-size: 22px; }
+    .actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <img src="assets/logo.png" alt="BZU crest" />
+    <div>
+      <strong>BZU <span>Live</span></strong>
+      <small>Bahauddin Zakariya University · Multan</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>Poster Studio</h1>
+    <p class="lede">
+      Make Urdu and English news posters from BZU news. Add stories, crop the pictures,
+      pick a design and download the finished picture.
+    </p>
+
+    <div class="status" id="status"><i></i><span id="statusText">Checking the server…</span></div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="openStudio" href="http://localhost:5173/">Open Poster Studio</a>
+      <button class="btn btn-outline" id="checkAgain" type="button">Check again</button>
+      <button class="btn btn-gold" id="installBtn" type="button" hidden>Install app</button>
+    </div>
+
+    <div class="update">
+      <div class="update-head">
+        <span id="updateText">Checking for updates…</span>
+        <button class="btn btn-outline btn-sm" id="checkUpdate" type="button">Check again</button>
+      </div>
+      <div class="update-steps hidden" id="updateSteps">
+        <p>A newer version is on GitHub. Update and restart the platform:</p>
+        <div class="cmd"><code id="updateCmd">git pull</code><button type="button" id="copyUpdate">Copy</button></div>
+        <p class="muted">Close the server window, then run <b>START.bat</b> (or <code>node server.js</code>) again.</p>
+        <p><a href="https://github.com/AwaisGardezi/bzu-live" target="_blank" rel="noopener">Open the GitHub repository</a></p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <b>Install Node.js 18 or newer</b> once — <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>.
+      </li>
+      <li>
+        <b>Start the platform.</b> On Windows, double-click <code>START.bat</code>.
+        Anywhere else, run this in the project folder:
+        <span class="cmd"><code id="cmdText">node server.js</code><button type="button" id="copyCmd">Copy</button></span>
+      </li>
+      <li>
+        <b>Open the studio</b> at <code>http://localhost:5173</code> and sign in.
+        The first password is <code>bzulive2026</code> — change it in <b>Settings</b>.
+      </li>
+    </ol>
+
+    <div class="tabs">
+      <h2>What is inside</h2>
+      <ul>
+        <li><b>Quick Poster ★</b> — the main editor: six designs, editable news, picture crop, live preview and PNG download.</li>
+        <li><b>Auto Fetch</b> — pulls the latest BZU news, reviews it and can build the daily and weekly sheets automatically.</li>
+        <li><b>Poster Studio</b> — the detailed studio: pick stories, choose a colour style, generate and browse posters.</li>
+        <li><b>Settings</b> — platform name, contact email and the admin password.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">
+    Your news, pictures and posters stay on this computer in <code>data/</code> and <code>public/uploads/</code>.<br />
+    Keep a backup of those folders. Adding this page to your phone's home screen opens it like an app.
+  </p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var served = /^https?:$/.test(location.protocol);
+  var studioUrl = served ? './' : 'http://localhost:5173/';
+  var probeUrl = served ? 'assets/logo.png' : 'http://localhost:5173/assets/logo.png';
+  var openStudio = document.getElementById('openStudio');
+  var statusBox = document.getElementById('status');
+  var statusText = document.getElementById('statusText');
+
+  openStudio.href = studioUrl;
+
+  function setStatus(kind, text) {
+    statusBox.className = 'status' + (kind ? ' ' + kind : '');
+    statusText.textContent = text;
+  }
+
+  function probe() {
+    setStatus('', 'Checking the server…');
+    var done = false;
+    var finish = function (ok) {
+      if (done) return;
+      done = true;
+      if (ok) setStatus('on', 'Server is running — the studio is ready');
+      else setStatus('off', 'Server is not running yet — start it with the steps below');
+    };
+    var img = new Image();
+    img.onload = function () { finish(true); };
+    img.onerror = function () {
+      // An image probe can be blocked when this page is opened from disk, so
+      // try a plain request before reporting the server as offline.
+      if (typeof fetch !== 'function') return finish(false);
+      var timer = setTimeout(function () { finish(false); }, 2500);
+      fetch(probeUrl + '?t=' + Date.now(), { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { clearTimeout(timer); finish(true); })
+        .catch(function () { clearTimeout(timer); finish(false); });
+    };
+    img.src = probeUrl + '?t=' + Date.now();
+  }
+
+  document.getElementById('checkAgain').addEventListener('click', probe);
+
+  function copyFrom(sourceId, btn) {
+    var node = document.getElementById(sourceId);
+    if (!node) return;
+    var text = node.textContent;
+    var done = function () {
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+      return;
+    }
+    var area = document.createElement('textarea');
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    area.remove();
+  }
+  document.getElementById('copyCmd').addEventListener('click', function () {
+    copyFrom('cmdText', this);
+  });
+  document.getElementById('copyUpdate').addEventListener('click', function () {
+    copyFrom('updateCmd', this);
+  });
+
+  // Install the start page as an app when the browser offers it.
+  var installBtn = document.getElementById('installBtn');
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn) installBtn.hidden = false;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+  });
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () {
+        deferredPrompt = null;
+        installBtn.hidden = true;
+      });
+    });
+  }
+
+  // Offline shell: only the start page is cached, never the studio or API.
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+
+  // Compare this copy with the latest commit on GitHub and show update steps.
+  var REPO_API = 'https://api.github.com/repos/AwaisGardezi/bzu-live/commits/main';
+  var apiBase = served ? '' : 'http://localhost:5173';
+  var shortSha = function (sha) { return String(sha || '').slice(0, 7); };
+
+  async function checkUpdates() {
+    var text = document.getElementById('updateText');
+    var steps = document.getElementById('updateSteps');
+    var btn = document.getElementById('checkUpdate');
+    if (!text) return;
+    text.textContent = 'Checking for updates…';
+    if (btn) btn.disabled = true;
+    try {
+      var local = null;
+      try {
+        local = await (await fetch(apiBase + '/api/version', { cache: 'no-store' })).json();
+      } catch (e) { /* server offline */ }
+      if (!local || !local.commit) {
+        text.textContent = 'Update check is not available on this copy';
+        return;
+      }
+      var remote = null;
+      try {
+        remote = await (await fetch(REPO_API, {
+          headers: { Accept: 'application/vnd.github+json' },
+          cache: 'no-store'
+        })).json();
+      } catch (e) { /* GitHub unreachable */ }
+      if (!remote || !remote.sha) {
+        text.textContent = 'Version ' + shortSha(local.commit) + ' · could not check GitHub';
+        return;
+      }
+      if (remote.sha === local.commit) {
+        text.textContent = 'You are up to date · version ' + shortSha(local.commit);
+        if (steps) steps.classList.add('hidden');
+      } else {
+        text.textContent =
+          'New version on GitHub · ' + shortSha(remote.sha) + ' (this copy: ' + shortSha(local.commit) + ')';
+        if (steps) steps.classList.remove('hidden');
+      }
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+  document.getElementById('checkUpdate').addEventListener('click', checkUpdates);
+
+  probe();
+  checkUpdates();
+})();
+</script>
+</body>
+</html>

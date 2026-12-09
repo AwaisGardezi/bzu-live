@@ -1,0 +1,15 @@
+{
+  "name": "bzu-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BZU Live Poster Studio - BZU news fetcher and Urdu/English poster maker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:all": "node start-all.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
